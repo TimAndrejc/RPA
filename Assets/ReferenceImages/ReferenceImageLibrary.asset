@@ -1,0 +1,69 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 848409ee8ba454f42a5ddff137688a27, type: 3}
+  m_Name: ReferenceImageLibrary
+  m_EditorClassIdentifier: Unity.XR.ARSubsystems::UnityEngine.XR.ARSubsystems.XRReferenceImageLibrary
+  m_GuidLow: 4887064656397336113
+  m_GuidHigh: 6559431219453014677
+  m_DataStore:
+    m_Storage: []
+  m_Images:
+  - m_SerializedGuid:
+      m_GuidLow: 4646440710651170976
+      m_GuidHigh: 1876562832073562760
+    m_SerializedTextureGuid:
+      m_GuidLow: 6117156530345898012
+      m_GuidHigh: 5694643711375317577
+    m_Size: {x: 0.159, y: 0.159}
+    m_SpecifySize: 1
+    m_Name: TeaBoxImage
+    m_Texture: {fileID: 0}
+  - m_SerializedGuid:
+      m_GuidLow: 5148464635092291919
+      m_GuidHigh: 1165349083283204772
+    m_SerializedTextureGuid:
+      m_GuidLow: 2383780702860298181
+      m_GuidHigh: 7525538033553511195
+    m_Size: {x: 0.159, y: 0.159}
+    m_SpecifySize: 1
+    m_Name: TeaCupImage
+    m_Texture: {fileID: 0}
+  - m_SerializedGuid:
+      m_GuidLow: 5046621531321252689
+      m_GuidHigh: 7984002930617812638
+    m_SerializedTextureGuid:
+      m_GuidLow: 8567100854097797882
+      m_GuidHigh: 5648529581015975145
+    m_Size: {x: 0.159, y: 0.11062006}
+    m_SpecifySize: 1
+    m_Name: CookiePlateImage
+    m_Texture: {fileID: 0}
+  - m_SerializedGuid:
+      m_GuidLow: 5111848951365661140
+      m_GuidHigh: 10497470074851866301
+    m_SerializedTextureGuid:
+      m_GuidLow: 13543484330092803127
+      m_GuidHigh: 13644964801940404713
+    m_Size: {x: 0.148, y: 0.09866667}
+    m_SpecifySize: 1
+    m_Name: SugarBowlImage
+    m_Texture: {fileID: 0}
+  - m_SerializedGuid:
+      m_GuidLow: 5290588322632911260
+      m_GuidHigh: 17057243986818904469
+    m_SerializedTextureGuid:
+      m_GuidLow: 8170876613683659023
+      m_GuidHigh: 18277743819917061913
+    m_Size: {x: 0.159, y: 0.159}
+    m_SpecifySize: 1
+    m_Name: TeaPotImage
+    m_Texture: {fileID: 0}
