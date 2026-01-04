@@ -3,31 +3,37 @@ using UnityEngine;
 
 public class FillWithTeaScript : MonoBehaviour
 {
+    [Header("Tea Fill")]
     public Transform tea;
     public float fillSpeed = 0.5f;
-
     public float targetScaleXZ = 1.9f;
     public float targetYPosition = 0.009f;
 
     private float startScaleXZ;
     private float startYPosition;
-
     private float fill = 0f;
 
+    [Header("Vapor")]
     private ParticleSystem vapor;
 
-    private bool canFill = false;
-    private TeaBoxScript teaBoxScript;
+    [Header("Triggers")]
+    private bool teaBoxNearby = false;
+    private bool sugarBowlNearby = false;
+    private bool cookiePlateNearby = false;
 
-    private bool sugarNearby = false;
+    [Header("State")]
+    private bool sugarHidden = false;
+    private bool cookieHidden = false;
+
+    [Header("Objects")]
     private GameObject sugarCube1;
     private GameObject sugarCube2;
     private GameObject cookie;
 
-    private bool sugarHidden = false;
-    private bool cookieHidden = false;
-
+    [Header("UI")]
     public GameObject teaMessage;
+
+    private TeaBoxScript teaBoxScript;
 
     void Start()
     {
@@ -37,110 +43,128 @@ public class FillWithTeaScript : MonoBehaviour
         startYPosition = tea.localPosition.y;
 
         if (teaMessage != null)
-            teaMessage.gameObject.SetActive(false);
+            teaMessage.SetActive(false);
 
-        Debug.Log("[FillWithTea] Script started");
+        Debug.Log("[FillWithTea] Started");
     }
-
 
     void Update()
     {
-        float targetFill = canFill ? 1f : 0f;
+        HandleTeaFill();
+        HandleVapor();
+        HandleSugar();
+        HandleCookie();
+    }
+
+    void HandleTeaFill()
+    {
+        float targetFill = (teaBoxNearby && teaBoxScript != null && teaBoxScript.isBoxOpen) ? 1f : 0f;
         fill = Mathf.MoveTowards(fill, targetFill, fillSpeed * Time.deltaTime);
 
-        if (sugarNearby)
-        {
-            if (vapor.isPlaying)
-                vapor.Stop();
-        }
-        else
-        {
-            if (fill > 0f && !vapor.isPlaying)
-                vapor.Play();
-
-            if (fill <= 0f && vapor.isPlaying)
-                vapor.Stop();
-        }
-
-    
         float currentScale = Mathf.Lerp(startScaleXZ, targetScaleXZ, fill);
         tea.localScale = new Vector3(currentScale, tea.localScale.y, currentScale);
 
-        
         float currentY = Mathf.Lerp(startYPosition, targetYPosition, fill);
         tea.localPosition = new Vector3(tea.localPosition.x, currentY, tea.localPosition.z);
     }
 
+
+    void HandleVapor()
+    {
+        if (sugarHidden)
+        {
+            if (vapor.isPlaying)
+                vapor.Stop();
+            return;
+        }
+
+        if (fill > 0f && !vapor.isPlaying)
+            vapor.Play();
+
+        if (fill <= 0f && vapor.isPlaying)
+            vapor.Stop();
+    }
+
+
+    void HandleSugar()
+    {
+        if (!sugarBowlNearby)
+            return;
+
+        if (fill < 0.99f)
+            return;
+
+        if (sugarHidden)
+            return;
+
+        Debug.Log("[Sugar] Added");
+
+        Transform t1 = sugarBowlNearbyObj.transform.Find("Remove");
+        Transform t2 = sugarBowlNearbyObj.transform.Find("Remove2");
+
+        if (t1 != null)
+        {
+            sugarCube1 = t1.gameObject;
+            sugarCube1.SetActive(false);
+        }
+
+        if (t2 != null)
+        {
+            sugarCube2 = t2.gameObject;
+            sugarCube2.SetActive(false);
+        }
+
+        sugarHidden = true;
+    }
+
+
+    void HandleCookie()
+    {
+        if (!cookiePlateNearby)
+            return;
+
+        if (!sugarHidden)
+            return;
+
+        if (cookieHidden)
+            return;
+
+        Debug.Log("[Cookie] Served");
+
+        if (teaMessage != null)
+            teaMessage.SetActive(true);
+
+        Transform t = cookiePlateNearbyObj.transform.Find("Remove");
+        if (t != null)
+        {
+            cookie = t.gameObject;
+            cookie.SetActive(false);
+        }
+
+        cookieHidden = true;
+    }
+
+    private GameObject sugarBowlNearbyObj;
+    private GameObject cookiePlateNearbyObj;
+
     private void OnTriggerEnter(Collider other)
     {
-        Debug.Log($"[Trigger ENTER] Hit object: {other.name}, Tag: {other.tag}");
-
         if (other.CompareTag("TeaBox"))
         {
+            teaBoxNearby = true;
             teaBoxScript = other.GetComponent<TeaBoxScript>();
         }
 
-     
         if (other.CompareTag("SugarBowl"))
         {
-            Debug.Log("[SugarBowl] Enter");
-
-            if (fill < 0.99f)
-            {
-                Debug.Log("[SugarBowl] ❌ Tea not full — sugar blocked");
-                return;
-            }
-
-            sugarNearby = true;
-
-            Transform t1 = other.transform.Find("Remove");
-            Transform t2 = other.transform.Find("Remove2");
-
-            if (t1 != null)
-            {
-                sugarCube1 = t1.gameObject;
-                sugarCube1.SetActive(false);
-            }
-
-            if (t2 != null)
-            {
-                sugarCube2 = t2.gameObject;
-                sugarCube2.SetActive(false);
-            }
-
-            sugarHidden = true;
+            sugarBowlNearby = true;
+            sugarBowlNearbyObj = other.gameObject;
         }
 
-   
         if (other.CompareTag("CookiePlate"))
         {
-            Debug.Log("[CookiePlate] Enter");
-
-            if (!sugarHidden)
-            {
-                Debug.Log("[CookiePlate] ❌ Sugar not added yet — cookie blocked");
-                return;
-            }
-
-            if (teaMessage != null)
-                teaMessage.gameObject.SetActive(true);
-
-            Transform t = other.transform.Find("Remove");
-
-            if (t != null)
-            {
-                cookie = t.gameObject;
-                cookie.SetActive(false);
-                cookieHidden = true;
-            }
-        }
-    }
-
-    private void OnTriggerStay(Collider other)
-    {
-        if (other.CompareTag("TeaBox") && teaBoxScript != null)
-        {
-            canFill = teaBoxScript.isBoxOpen;
+            cookiePlateNearby = true;
+            cookiePlateNearbyObj = other.gameObject;
         }
     }
 
@@ -148,13 +172,14 @@ public class FillWithTeaScript : MonoBehaviour
     {
         if (other.CompareTag("TeaBox"))
         {
-            canFill = false;
+            teaBoxNearby = false;
             teaBoxScript = null;
         }
 
         if (other.CompareTag("SugarBowl"))
         {
-            sugarNearby = false;
+            sugarBowlNearby = false;
+            sugarBowlNearbyObj = null;
 
             if (sugarHidden)
             {
@@ -166,8 +191,11 @@ public class FillWithTeaScript : MonoBehaviour
 
         if (other.CompareTag("CookiePlate"))
         {
+            cookiePlateNearby = false;
+            cookiePlateNearbyObj = null;
+
             if (teaMessage != null)
-                teaMessage.gameObject.SetActive(false);
+                teaMessage.SetActive(false);
 
             if (cookieHidden)
             {

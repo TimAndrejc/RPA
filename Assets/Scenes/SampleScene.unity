@@ -5451,7 +5451,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4605108314150858047, guid: 30453201ef9c544ed9efe2cca0eda081, type: 3}
       propertyPath: m_fontSize
-      value: 70
+      value: 80
       objectReference: {fileID: 0}
     - target: {fileID: 4605108314150858047, guid: 30453201ef9c544ed9efe2cca0eda081, type: 3}
       propertyPath: m_margin.x
@@ -5470,6 +5470,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 11400000, guid: 2feb931c086c64c6ab8ba831ff6d61b2, type: 2}
     - target: {fileID: 4605108314150858047, guid: 30453201ef9c544ed9efe2cca0eda081, type: 3}
+      propertyPath: m_fontStyle
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4605108314150858047, guid: 30453201ef9c544ed9efe2cca0eda081, type: 3}
       propertyPath: m_fontColor.b
       value: 0.493948
       objectReference: {fileID: 0}
@@ -5483,7 +5487,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4605108314150858047, guid: 30453201ef9c544ed9efe2cca0eda081, type: 3}
       propertyPath: m_fontSizeBase
-      value: 70
+      value: 80
       objectReference: {fileID: 0}
     - target: {fileID: 4605108314150858047, guid: 30453201ef9c544ed9efe2cca0eda081, type: 3}
       propertyPath: m_sharedMaterial
@@ -6682,6 +6686,10 @@ PrefabInstance:
     - target: {fileID: 6470833161121653750, guid: 3f1d8a74795a0b24c958c10eee89c78a, type: 3}
       propertyPath: m_LocalPosition.y
       value: 1.35
+      objectReference: {fileID: 0}
+    - target: {fileID: 6748996548140800232, guid: 3f1d8a74795a0b24c958c10eee89c78a, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -10
       objectReference: {fileID: 0}
     - target: {fileID: 7415844725470882358, guid: 3f1d8a74795a0b24c958c10eee89c78a, type: 3}
       propertyPath: m_LocalScale.x
